@@ -130,6 +130,9 @@ export default function ClientDetail() {
             <div className="input-group"><label className="input-label">Start Date</label><input className="input-field" type="date" value={form.startDate||''} onChange={e => setForm({...form, startDate: e.target.value})} /></div>
             <div className="input-group"><label className="input-label">Target Delivery</label><input className="input-field" type="date" value={form.targetDate||''} onChange={e => setForm({...form, targetDate: e.target.value})} /></div>
           </div>
+          <div className="form-row">
+            <div className="input-group"><label className="input-label">Next Follow-Up</label><input className="input-field" type="date" value={form.nextFollowUp||''} onChange={e => setForm({...form, nextFollowUp: e.target.value})} /></div>
+          </div>
           <div className="input-group"><label className="input-label">Idea / One-Liner</label><input className="input-field" value={form.idea||''} onChange={e => setForm({...form, idea: e.target.value})} /></div>
           <div className="input-group"><label className="input-label">Full Description</label><textarea className="input-field" value={form.description||''} onChange={e => setForm({...form, description: e.target.value})} /></div>
           <div className="form-row">

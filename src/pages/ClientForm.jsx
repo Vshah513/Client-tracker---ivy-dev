@@ -11,7 +11,7 @@ export default function ClientForm() {
     name: '', company: '', contactName: '', contactEmail: '', contactPhone: '',
     idea: '', description: '', businessGoal: '', targetAudience: '', competitors: '',
     projectType: 'website', techStack: '', status: 'lead', health: 'on_track', priority: 'medium',
-    pipelineStage: 'lead', startDate: '', targetDate: '',
+    pipelineStage: 'lead', startDate: '', targetDate: '', nextFollowUp: '',
     totalAgreed: 0, depositAmount: 0,
   });
 
@@ -59,9 +59,10 @@ export default function ClientForm() {
             <div className="input-group"><label className="input-label">Priority</label><select className="input-field" value={form.priority} onChange={e => set('priority', e.target.value)}>{PRIORITY_OPTIONS.map(p => <option key={p.value} value={p.value}>{p.label}</option>)}</select></div>
             <div className="input-group"><label className="input-label">Pipeline Stage</label><select className="input-field" value={form.pipelineStage} onChange={e => set('pipelineStage', e.target.value)}>{PIPELINE_STAGES.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}</select></div>
           </div>
-          <div className="form-row" style={{ marginBottom: 16 }}>
+          <div className="form-row-3" style={{ marginBottom: 16 }}>
             <div className="input-group"><label className="input-label">Start Date</label><input className="input-field" type="date" value={form.startDate} onChange={e => set('startDate', e.target.value)} /></div>
             <div className="input-group"><label className="input-label">Target Delivery</label><input className="input-field" type="date" value={form.targetDate} onChange={e => set('targetDate', e.target.value)} /></div>
+            <div className="input-group"><label className="input-label">Next Follow-Up</label><input className="input-field" type="date" value={form.nextFollowUp} onChange={e => set('nextFollowUp', e.target.value)} /></div>
           </div>
           <div className="form-row">
             <div className="input-group"><label className="input-label">Business Goal</label><textarea className="input-field" value={form.businessGoal} onChange={e => set('businessGoal', e.target.value)} /></div>

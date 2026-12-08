@@ -158,6 +158,19 @@ export function getOverdueTasks(clients) {
   );
 }
 
+// Clients whose next follow-up date has passed, most overdue first.
+// Closed deals are excluded: 'won'/'lost' live on pipelineStage, 'archived' on status.
+const CLOSED_FOLLOW_UP_STATUSES = ['won', 'lost', 'archived'];
+
+export function getOverdueFollowUps(clients) {
+  return clients
+    .filter(c => c.nextFollowUp && getDaysUntil(c.nextFollowUp) < 0
+      && !CLOSED_FOLLOW_UP_STATUSES.includes(c.status)
+      && !CLOSED_FOLLOW_UP_STATUSES.includes(c.pipelineStage))
+    .map(c => ({ ...c, daysOverdue: Math.abs(getDaysUntil(c.nextFollowUp)) }))
+    .sort((a, b) => b.daysOverdue - a.daysOverdue);
+}
+
 export function getDueThisWeek(clients) {
   return clients.flatMap(c =>
     (c.deliverables || []).filter(d => {

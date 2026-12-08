@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useClients } from '../context/AppContext';
 import { StatCard, HealthBadge, StatusBadge, ProgressRing, AssigneeAvatar } from '../components/UIComponents';
 import TeamBoard from '../components/TeamBoard';
-import { getBusinessFinancials, getOverdueTasks, getDueThisWeek, getBlockedTasks, getAtRiskClients, getWaitingOnClient, getRecentActivity, getClientProgress, getFinancialsPending, formatCurrency, formatDate, formatRelativeDate, getDaysUntil } from '../utils/helpers';
+import { getBusinessFinancials, getOverdueTasks, getOverdueFollowUps, getDueThisWeek, getBlockedTasks, getAtRiskClients, getWaitingOnClient, getRecentActivity, getClientProgress, getFinancialsPending, formatCurrency, formatDate, formatRelativeDate, getDaysUntil } from '../utils/helpers';
 import { Users, DollarSign, AlertTriangle, Clock, CheckSquare, Calendar, TrendingUp, Target, Activity, ArrowRight, Plus, Zap, Briefcase } from 'lucide-react';
 
 export default function Dashboard() {
@@ -10,6 +10,7 @@ export default function Dashboard() {
   const navigate = useNavigate();
   const fin = getBusinessFinancials(clients);
   const overdueTasks = getOverdueTasks(clients);
+  const overdueFollowUps = getOverdueFollowUps(clients);
   const activeClients = clients.filter(c => ['active', 'review', 'revisions'].includes(c.status));
 
   return (
@@ -88,6 +89,23 @@ export default function Dashboard() {
                     <div style={{ flex: 1 }}>
                       <div style={{ fontSize: '0.6875rem', fontWeight: 800, color: '#fff', letterSpacing: '0.05em', textTransform: 'uppercase' }}>OVERDUE DELIVERABLE</div>
                       <div style={{ fontSize: '0.625rem', color: 'var(--text-muted)', marginTop: 4 }}>{t.clientName} | {t.title}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Overdue Follow-Ups */}
+          {overdueFollowUps.length > 0 && (
+            <div style={{ border: '1px solid var(--border)', padding: 32 }}>
+              <span className="uppercase-label" style={{ color: 'var(--danger)', marginBottom: 24, display: 'block' }}>OVERDUE FOLLOW-UPS</span>
+              <div className="widget-list">
+                {overdueFollowUps.slice(0, 5).map(c => (
+                  <div key={c.id} className="widget-list-item" onClick={() => navigate(`/clients/${c.id}`)} style={{ padding: '16px 0', borderBottom: '1px solid var(--border)', borderRadius: 0 }}>
+                    <div style={{ flex: 1 }}>
+                      <div style={{ fontSize: '0.6875rem', fontWeight: 800, color: '#fff', letterSpacing: '0.05em', textTransform: 'uppercase' }}>{c.name}</div>
+                      <div style={{ fontSize: '0.625rem', color: 'var(--text-muted)', marginTop: 4 }}>Follow-up due {formatDate(c.nextFollowUp)} · {c.daysOverdue}d overdue</div>
                     </div>
                   </div>
                 ))}

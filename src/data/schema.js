@@ -175,7 +175,7 @@ export const createClient = (d = {}) => ({
   health: d.health || 'on_track',
   pipelineStage: d.pipelineStage || 'lead',
   startDate: d.startDate || '', targetDate: d.targetDate || '',
-  launchDate: d.launchDate || '',
+  launchDate: d.launchDate || '', nextFollowUp: d.nextFollowUp || '',
   businessGoal: d.businessGoal || '', targetAudience: d.targetAudience || '',
   competitors: d.competitors || '',
   revisionCount: d.revisionCount || 0,
