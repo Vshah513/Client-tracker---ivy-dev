@@ -6,6 +6,7 @@ export default function OverviewTab({ client, dispatch, progress, msProgress, pe
   const taskStats = getTaskStats(client.tasks || []);
   const scopeCreep = getScopeCreepWarning(client);
   const daysLeft = getDaysUntil(client.targetDate);
+  const followUpDays = getDaysUntil(client.nextFollowUp);
   const virajPages = (client.pages || []).filter(p => p.owner === 'viraj');
   const ishanPages = (client.pages || []).filter(p => p.owner === 'ishan');
 
@@ -124,6 +125,7 @@ export default function OverviewTab({ client, dispatch, progress, msProgress, pe
             { label: 'Project Type', value: client.projectType, icon: Code },
             { label: 'Start Date', value: formatDate(client.startDate), icon: Calendar },
             { label: 'Target Delivery', value: client.targetDate ? `${formatShortDate(client.targetDate)}${daysLeft !== null ? ` (${daysLeft > 0 ? `${daysLeft}d left` : `${Math.abs(daysLeft)}d overdue`})` : ''}` : '—', icon: Clock },
+            { label: 'Next Follow-Up', value: client.nextFollowUp ? `${formatShortDate(client.nextFollowUp)}${followUpDays !== null ? (followUpDays < 0 ? ` (${Math.abs(followUpDays)}d overdue)` : ` (in ${followUpDays}d)`) : ''}` : '—', icon: Calendar },
             { label: 'Launch Date', value: formatDate(client.launchDate), icon: CheckCircle2 },
             { label: 'Revisions', value: client.revisionCount || 0, icon: AlertTriangle },
             { label: 'Tech Stack', value: client.techStack || '—', icon: Code },
